@@ -36,6 +36,7 @@ const PAGE_SLUG_BY_HREF: Record<string, string> = {
   "/programs": "programs",
   "/riverbend-experience": "riverbend-experience",
   "/staff": "staff",
+  "/staff-landing": "staff-landing",
   "/transportation": "transportation",
   "/videos": "videos",
 };
