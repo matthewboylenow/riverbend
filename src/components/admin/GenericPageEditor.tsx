@@ -31,6 +31,7 @@ import { MediaPicker } from "@/components/admin/MediaPicker";
 import type {
   PageSchema,
   BlockSchema,
+  RowColumn,
   RowsBlockSchema,
   TableBlockSchema,
   SectionSchema,
@@ -838,6 +839,8 @@ function renderInput(
           onChange={(next) => onChange({ rows: next })}
           columns={rowsBlock.columns}
           blank={rowsBlock.blank}
+          layout={rowsBlock.layout}
+          itemLabel={rowsBlock.itemLabel}
         />
       );
     }
@@ -873,11 +876,15 @@ function RowEditor({
   onChange,
   columns,
   blank,
+  layout = "table",
+  itemLabel = "row",
 }: {
   rows: Record<string, string>[];
   onChange: (rows: Record<string, string>[]) => void;
-  columns: { key: string; label: string; width?: string; multiline?: boolean }[];
+  columns: RowColumn[];
   blank: Record<string, string>;
+  layout?: "table" | "cards";
+  itemLabel?: string;
 }) {
   const baseId = useId();
   const [withIds, setWithIds] = useState<RowWithId[]>(() =>
@@ -913,6 +920,38 @@ function RowEditor({
   function reorder(next: RowWithId[]) {
     setWithIds(next);
     onChange(next.map((it) => it.row));
+  }
+
+  if (layout === "cards") {
+    return (
+      <div>
+        {withIds.length === 0 ? (
+          <p className="px-3 py-4 text-center text-bark text-sm border border-stone/30 rounded-xl">
+            Nothing here yet. Click &ldquo;Add {itemLabel}&rdquo; below.
+          </p>
+        ) : (
+          <Reorder.Group axis="y" values={withIds} onReorder={reorder} className="space-y-3">
+            {withIds.map((it) => (
+              <RowCardItem
+                key={it.__id}
+                item={it}
+                columns={columns}
+                onUpdate={(k, v) => update(it.__id, k, v)}
+                onRemove={() => remove(it.__id)}
+              />
+            ))}
+          </Reorder.Group>
+        )}
+        <button
+          type="button"
+          onClick={add}
+          className="mt-3 inline-flex items-center gap-1 px-3 py-1.5 text-sm text-camp-red hover:bg-camp-red/10 rounded-lg"
+        >
+          <Plus className="h-3.5 w-3.5" />
+          Add {itemLabel}
+        </button>
+      </div>
+    );
   }
 
   return (
@@ -955,6 +994,100 @@ function RowEditor({
   );
 }
 
+// One row rendered as a stacked card: image cells on the left, every other
+// field labelled and stacked on the right. Drag by the grip to reorder.
+function RowCardItem({
+  item,
+  columns,
+  onUpdate,
+  onRemove,
+}: {
+  item: RowWithId;
+  columns: RowColumn[];
+  onUpdate: (key: string, val: string) => void;
+  onRemove: () => void;
+}) {
+  const dragControls = useDragControls();
+  const imageCols = columns.filter((c) => c.kind === "image");
+  const fieldCols = columns.filter((c) => c.kind !== "image");
+  return (
+    <Reorder.Item
+      value={item}
+      id={item.__id}
+      dragListener={false}
+      dragControls={dragControls}
+      className="bg-white border border-stone/30 rounded-xl"
+    >
+      <div className="flex items-start gap-2 p-3">
+        <button
+          type="button"
+          aria-label="Drag to reorder"
+          onPointerDown={(e) => dragControls.start(e)}
+          className="touch-none cursor-grab active:cursor-grabbing p-1.5 mt-5 text-stone hover:text-bark shrink-0"
+        >
+          <GripVertical className="h-4 w-4" />
+        </button>
+        <div className="flex-1 min-w-0 flex flex-col sm:flex-row gap-4">
+          {imageCols.length > 0 && (
+            <div className="sm:w-44 shrink-0 space-y-3">
+              {imageCols.map((c) => (
+                <div key={c.key}>
+                  <label className="block text-[11px] font-semibold text-bark uppercase tracking-wider mb-1">
+                    {c.label}
+                  </label>
+                  <MediaPicker
+                    kind="image"
+                    value={item.row[c.key] || null}
+                    aspectClass="aspect-[4/3]"
+                    onChange={(url) => onUpdate(c.key, url || "")}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="flex-1 min-w-0 space-y-3">
+            {fieldCols.map((c) => (
+              <div key={c.key}>
+                <label className="block text-[11px] font-semibold text-bark uppercase tracking-wider mb-1">
+                  {c.label}
+                </label>
+                {c.kind === "richtext" ? (
+                  <RichTextEditor
+                    value={item.row[c.key] || ""}
+                    onChange={(html) => onUpdate(c.key, html)}
+                  />
+                ) : c.multiline ? (
+                  <textarea
+                    value={item.row[c.key] || ""}
+                    onChange={(e) => onUpdate(c.key, e.target.value)}
+                    rows={4}
+                    className="w-full px-3 py-2 rounded-lg border border-stone bg-white text-sm resize-y"
+                  />
+                ) : (
+                  <input
+                    type="text"
+                    value={item.row[c.key] || ""}
+                    onChange={(e) => onUpdate(c.key, e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg border border-stone bg-white text-sm"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onRemove}
+          className="p-1.5 mt-5 text-bark hover:text-red-600 hover:bg-red-50 rounded shrink-0"
+          aria-label="Remove"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+        </button>
+      </div>
+    </Reorder.Item>
+  );
+}
+
 function RowItem({
   item,
   columns,
@@ -963,7 +1096,7 @@ function RowItem({
   gridTemplate,
 }: {
   item: RowWithId;
-  columns: { key: string; label: string; width?: string; multiline?: boolean }[];
+  columns: RowColumn[];
   onUpdate: (key: string, val: string) => void;
   onRemove: () => void;
   gridTemplate: string;

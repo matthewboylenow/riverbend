@@ -20,6 +20,7 @@ import { TESTIMONIALS_SCHEMA } from "@/lib/page-schemas/testimonials";
 import { FAQ_SCHEMA } from "@/lib/page-schemas/faq";
 import { ACTIVITIES_SCHEMA } from "@/lib/page-schemas/activities";
 import { HOME_SCHEMA } from "@/lib/page-schemas/home";
+import { STAFF_LANDING_SCHEMA } from "@/lib/page-schemas/staff-landing";
 import type { PageSchema } from "@/lib/page-schemas/types";
 
 const SCHEMAS: Record<string, PageSchema> = {
@@ -43,6 +44,7 @@ const SCHEMAS: Record<string, PageSchema> = {
   [FAQ_SCHEMA.slug]: FAQ_SCHEMA,
   [ACTIVITIES_SCHEMA.slug]: ACTIVITIES_SCHEMA,
   [HOME_SCHEMA.slug]: HOME_SCHEMA,
+  [STAFF_LANDING_SCHEMA.slug]: STAFF_LANDING_SCHEMA,
 };
 
 export default async function PageEditor({

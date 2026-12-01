@@ -53,6 +53,7 @@ const PAGES: PageEntry[] = [
   { slug: "transportation", label: "Transportation", status: "ready", description: "Hero + section copy" },
   { slug: "health-safety", label: "Health & Safety", status: "ready", description: "Hero + safety copy + nurse + commitments + CTA" },
   { slug: "staff", label: "Staff Info", status: "ready", description: "Hero + roles + dates + CTA (bios live in /admin/staff)" },
+  { slug: "staff-landing", label: "Staff Landing — We're Hiring", status: "ready", description: "Recruiting page: hero, videos, role cards, dates & logistics, FAQ tabs" },
   { slug: "camp-riverbend-app", label: "Camp Riverbend App", status: "ready", description: "Hero + overview + download + features" },
   { slug: "breene-family", label: "Directors & Senior Staff", status: "ready", description: "Hero + section headings (bios live in /admin/staff)" },
 ];

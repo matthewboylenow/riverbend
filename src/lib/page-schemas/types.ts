@@ -29,6 +29,13 @@ export interface RowColumn {
   label: string;
   multiline?: boolean;
   width?: string;
+  /**
+   * Cell editor. "text" (default) is a plain input/textarea; "image" opens
+   * the media picker and stores the image URL; "richtext" stores HTML
+   * (sanitize it when rendering). Image and richtext cells need the block's
+   * `layout: "cards"` — they don't fit a one-line table row.
+   */
+  kind?: "text" | "image" | "richtext";
 }
 
 interface BaseBlock<T extends BlockType, C> {
@@ -57,6 +64,14 @@ export type RowsBlockSchema = BaseBlock<"rows", RowsContent> & {
   columns: RowColumn[];
   /** Empty row template for the "Add row" button. */
   blank: Record<string, string>;
+  /**
+   * "table" (default) edits each row as one line of inputs. "cards" stacks
+   * each row's fields in a card — use it for rows with images, rich text,
+   * or more fields than fit across.
+   */
+  layout?: "table" | "cards";
+  /** Singular noun for the add button, e.g. "role" → "Add role". */
+  itemLabel?: string;
 };
 /**
  * Like rows, but admins can rename column headers and add/remove columns
