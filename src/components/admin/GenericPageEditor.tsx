@@ -300,30 +300,36 @@ export default function GenericPageEditor({ schema }: { schema: PageSchema }) {
         </Link>
         <div className="flex-1 min-w-[200px]">
           <h1 className="text-2xl font-bold text-charcoal">{schema.label}</h1>
-          <p className="text-sm text-bark mt-0.5">
-            <a
-              href={schema.publicHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-camp-red"
-            >
-              View public page
-              <ExternalLink className="h-3 w-3" />
-            </a>
-          </p>
+          {schema.archived ? (
+            <p className="text-sm text-bark mt-0.5">Archived — not shown on the public site</p>
+          ) : (
+            <p className="text-sm text-bark mt-0.5">
+              <a
+                href={schema.publicHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-camp-red"
+              >
+                View public page
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           {statusMsg && <span className="text-xs text-green-700">{statusMsg}</span>}
-          <a
-            href={`${schema.publicHref}?preview=1`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-stone/30 hover:bg-cream"
-            title="Open the public page with draft content visible"
-          >
-            <Eye className="h-3.5 w-3.5" />
-            View Draft
-          </a>
+          {!schema.archived && (
+            <a
+              href={`${schema.publicHref}?preview=1`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm border border-stone/30 hover:bg-cream"
+              title="Open the public page with draft content visible"
+            >
+              <Eye className="h-3.5 w-3.5" />
+              View Draft
+            </a>
+          )}
           <button
             onClick={discard}
             disabled={busy !== null || draftedKeys.size === 0}
@@ -394,13 +400,21 @@ export default function GenericPageEditor({ schema }: { schema: PageSchema }) {
         // Pages without layout support render hand-designed, fixed public
         // layouts — showing drag handles and hide toggles there would offer
         // switches that do nothing, so render plain section cards instead.
-        if (!schema.layoutSupport) {
+        if (schema.archived || !schema.layoutSupport) {
           return (
             <div className="space-y-8">
-              <p className="text-xs text-bark bg-cream/70 border border-stone/30 rounded-lg px-3 py-2">
-                This page has a custom-designed layout: sections always appear on the
-                public page in a fixed arrangement. Content edits publish normally.
-              </p>
+              {schema.archived ? (
+                <p className="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                  This page is archived. Its content is saved here for reference, but
+                  nothing on it appears on the public site — edits won&apos;t be visible
+                  to visitors.
+                </p>
+              ) : (
+                <p className="text-xs text-bark bg-cream/70 border border-stone/30 rounded-lg px-3 py-2">
+                  This page has a custom-designed layout: sections always appear on the
+                  public page in a fixed arrangement. Content edits publish normally.
+                </p>
+              )}
               {ordered.map((section) => (
                 <SectionCard
                   key={section._key}

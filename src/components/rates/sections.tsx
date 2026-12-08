@@ -1,8 +1,8 @@
 /**
- * Section components + content helpers shared by the rates pages
- * (/rates-dates-application and /rates-dates-application-2027). Both
- * pages render the same section designs; only the CMS content slug and
- * defaults differ.
+ * Section components + content helpers for the rates page
+ * (/rates-dates-application). Kept separate from the route so a second
+ * season's page can reuse the same section designs with a different CMS
+ * content slug.
  */
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";

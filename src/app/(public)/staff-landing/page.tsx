@@ -33,7 +33,7 @@ const poppins = localFont({
 const HEADING = "font-[family-name:var(--font-poppins)]";
 
 export const metadata: Metadata = {
-  title: "We're Hiring! Summer Camp Jobs | Camp Riverbend",
+  title: "We're Hiring! Summer Camp Jobs",
   description:
     "Spend your summer outside as a Camp Riverbend counselor in Warren, New Jersey. Explore roles, dates, pay, and perks — and apply today.",
 };

@@ -125,6 +125,12 @@ export interface PageSchema {
    *   offered switches that do nothing.
    */
   layoutSupport?: "full" | "hide";
+  /**
+   * True when no public route renders this page: its content is kept in
+   * the DB and stays editable, but nothing is shown on the site. The editor
+   * says so and hides the public/draft links and layout controls.
+   */
+  archived?: boolean;
   sections: SectionSchema[];
 }
 

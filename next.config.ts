@@ -84,6 +84,13 @@ const nextConfig: NextConfig = {
         destination: '/rates-dates-application',
         permanent: true,
       },
+      // 2027 lived at its own URL while 2026 was the current season; at the
+      // rollover its content moved to the main rates URL.
+      {
+        source: '/rates-dates-application-2027',
+        destination: '/rates-dates-application',
+        permanent: true,
+      },
     ];
   },
 };

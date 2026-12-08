@@ -2,13 +2,15 @@ import type { PageSchema } from "./types";
 import { RATES_DEFAULTS } from "@/lib/page-defaults/rates-dates";
 
 export const RATES_DATES_SCHEMA: PageSchema = {
-  // NOTE: the slug is a stable DB content key — existing page_content rows
-  // are stored under it. The public URL moved to the year-neutral
-  // /rates-dates-application; only publicHref/route changed, never this slug.
+  // Archived at the December 2026 rollover: the main rates URL now serves
+  // the "rates-dates-application-next" container (see rates-dates-next.ts).
+  // This 2026 content is kept in the DB and editable in the admin, but no
+  // public route renders it. To reuse this container for a future season,
+  // give it a route + publicHref and drop the `archived` flag.
   slug: "rates-dates-application-2026",
-  label: "Rates, Dates & Application",
+  label: "Rates, Dates & Application — 2026 (archived)",
   publicHref: "/rates-dates-application",
-  layoutSupport: "full",
+  archived: true,
   sections: [
     {
       key: "page-header",

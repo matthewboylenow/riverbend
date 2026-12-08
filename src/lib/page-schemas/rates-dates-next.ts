@@ -2,19 +2,18 @@ import type { PageSchema } from "./types";
 import { RATES_NEXT_DEFAULTS } from "@/lib/page-defaults/rates-dates-next";
 
 /**
- * Next-season rates page. A full standalone copy of the rates page so
- * next year's tuition, discounts, payment schedule, and policies live on
- * their own URL instead of sharing a page with the current season.
+ * The live rates page (/rates-dates-application) — current season.
  *
- * The slug is deliberately year-neutral ("-next") so this DB content
- * container can be reused season after season — only the public URL
- * (publicHref + the route directory) carries the year, and updating
- * those is a one-line change at rollover.
+ * History: this content container was created as the standalone 2027 page
+ * while 2026 was still the current season, then promoted to the main URL
+ * at the December 2026 rollover. The slug is a stable DB key (page_content
+ * and page_section_layout rows are stored under it), so it keeps its
+ * original "-next" name; only publicHref and the route moved.
  */
 export const RATES_DATES_NEXT_SCHEMA: PageSchema = {
   slug: "rates-dates-application-next",
-  label: "Rates, Dates & Application — 2027",
-  publicHref: "/rates-dates-application-2027",
+  label: "Rates, Dates & Application",
+  publicHref: "/rates-dates-application",
   layoutSupport: "full",
   sections: [
     {
