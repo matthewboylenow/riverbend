@@ -1,12 +1,12 @@
 /**
- * Default content for the next-season rates page
- * (/rates-dates-application-2027, CMS slug rates-dates-application-next).
+ * Default content for the live rates page
+ * (/rates-dates-application, CMS slug rates-dates-application-next).
  *
- * The page ships essentially empty: tuition/discount/payment rows are
- * blank and rich-text areas are empty, so the public page shows only the
- * header and bottom CTA until an admin fills sections in. Headings
- * default to 2027 wording but are editable — when this container is
- * reused for a later season, admins just retitle everything.
+ * Fallbacks only — the real content lives in the DB. Rows and rich-text
+ * areas default to empty, and the page skips empty sections, so a freshly
+ * reset block disappears from the public page instead of showing stale
+ * numbers. Headings default to the wording from when this container was
+ * created as the 2027 page; they are editable.
  */
 import type { TuitionRow, DiscountRow, PaymentRow } from "./rates-dates";
 

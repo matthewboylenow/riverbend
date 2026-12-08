@@ -22,16 +22,16 @@ const PAGES: PageEntry[] = [
     description: "Hero, announcement, bento grid (11 cards + countdown + stat), philosophy, programs",
   },
   {
-    slug: "rates-dates-application-2026",
+    slug: "rates-dates-application-next",
     label: "Rates, Dates & Application",
     status: "ready",
-    description: "Tuition table, discounts, payment schedule, intro/outro copy",
+    description: "The live rates page: tuition table, discounts, payment schedule, policies",
   },
   {
-    slug: "rates-dates-application-next",
-    label: "Rates, Dates & Application — 2027",
+    slug: "rates-dates-application-2026",
+    label: "Rates, Dates & Application — 2026 (archived)",
     status: "ready",
-    description: "Next season's rates page — sections stay off the public page until filled in",
+    description: "Saved 2026 content. Not shown on the public site.",
   },
   {
     slug: "about-riverbend",

@@ -186,7 +186,7 @@ export const HOME_DEFAULTS = {
   bento_card_11: {
     title: "Rates & Dates 2027",
     subtitle: "Get a head start on next summer",
-    href: "/rates-dates-application-2027",
+    href: "/rates-dates-application",
     image_url: "/assets/site/Canoe.jpg",
     cta: "See 2027 details",
   },
