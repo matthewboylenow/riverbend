@@ -91,6 +91,14 @@ const nextConfig: NextConfig = {
         destination: '/rates-dates-application',
         permanent: true,
       },
+      // "rates-dates-application-next" is the internal content slug for the
+      // current rates page, not a public route. It was entered as a menu link
+      // in /admin/navigation, which 404'd, so send it to the real page.
+      {
+        source: '/rates-dates-application-next',
+        destination: '/rates-dates-application',
+        permanent: true,
+      },
     ];
   },
 };
